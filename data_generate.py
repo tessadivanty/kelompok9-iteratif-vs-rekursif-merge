@@ -3,6 +3,14 @@
 import random
 from algorithm import Node
 
+daftar_poli = [
+    "Poli Anak", 
+    "Poli Penyakit Dalam", 
+    "Poli Gigi", 
+    "Poli Mata", 
+    "Poli Kandungan"
+]
+
 def generate_queue(jumlah, kode_antrean):
     waktu_pasien = random.sample(range(480, 1021), jumlah)
     waktu_pasien.sort()
@@ -26,7 +34,8 @@ def generate_queue(jumlah, kode_antrean):
             waktu = waktu + str(menit)
 
         id_pasien = kode_antrean + str(i + 1)
-        node_baru = Node(waktu, id_pasien)
+        id_poli = random.choice(daftar_poli)
+        node_baru = Node(waktu, id_pasien, id_poli)
 
         if head is None:
             head = node_baru
