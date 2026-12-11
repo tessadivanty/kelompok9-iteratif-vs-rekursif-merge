@@ -1,6 +1,6 @@
-# Mengukur running time merge_iterative vs merge_recursive.
-#   - sumbu x = jumlah total pasien (n = |A| + |B|)
-#   - waktu per ukuran = rata-rata dari beberapa pengulangan (ms)
+# mengukur running time merge_iterative vs merge_recursive.
+# - sumbu x = jumlah total pasien (n = |A| + |B|)
+# - waktu per ukuran = rata-rata dari beberapa pengulangan (ms)
 
 import sys
 import time
