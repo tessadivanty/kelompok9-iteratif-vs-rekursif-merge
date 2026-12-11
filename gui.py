@@ -32,8 +32,8 @@ def hitung_panjang(head):
 
 
 def ukur_merge(fungsi_merge, queue_a, queue_b):
-    """Menjalankan merge pada salinan antrean dan mengembalikan (hasil, waktu_ms).
-    Jika terjadi RecursionError, hasil = None."""
+    # Menjalankan merge pada salinan antrean dan mengembalikan (hasil, waktu_ms).
+    # Jika terjadi RecursionError, hasil = None. 
     salinan_a = copy_queue(queue_a)
     salinan_b = copy_queue(queue_b)
     mulai = time.perf_counter()
@@ -46,7 +46,7 @@ def ukur_merge(fungsi_merge, queue_a, queue_b):
 
 
 class TabelAntrean(ttk.Frame):
-    """Treeview dengan judul untuk menampilkan isi linked list antrean."""
+    # Treeview dengan judul untuk menampilkan isi linked list antrean.
 
     def __init__(self, master, judul):
         super().__init__(master)
@@ -98,7 +98,7 @@ class TabelAntrean(ttk.Frame):
 
 
 class GrafikWaktu(tk.Canvas):
-    """Grafik garis sederhana (tanpa library tambahan) untuk waktu eksekusi."""
+    # Grafik garis sederhana (tanpa library tambahan) untuk waktu eksekusi.
 
     def __init__(self, master, **kwargs):
         super().__init__(master, background="white", highlightthickness=1,
@@ -211,7 +211,7 @@ class AplikasiAntrean(tk.Tk):
         self.buat_tab()
         self.buat_status_bar()
 
-    # ---------- tampilan ----------
+    # tampilan
     def atur_style(self):
         style = ttk.Style(self)
         if "vista" in style.theme_names():
@@ -359,7 +359,7 @@ class AplikasiAntrean(tk.Tk):
         ttk.Label(self, textvariable=self.var_status, relief="sunken", anchor="w",
                   padding=(8, 3)).pack(fill="x", side="bottom")
 
-    # ---------- helper ----------
+    # helper
     def ambil_angka(self, var, nama, minimum=1, maksimum=MAKS_PASIEN):
         try:
             nilai = int(var.get())
@@ -411,7 +411,7 @@ class AplikasiAntrean(tk.Tk):
             self.label_cek.config(text="✘ Hasil Iterative dan Recursive BERBEDA!",
                                   foreground="#b91c1c")
 
-    # ---------- aksi ----------
+    # aksi
     def generate_data(self):
         try:
             jumlah_a = self.ambil_angka(self.var_jumlah_a, "Jumlah pasien Antrean A")
