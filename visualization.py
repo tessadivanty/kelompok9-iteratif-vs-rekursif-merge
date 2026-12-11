@@ -7,7 +7,6 @@ import matplotlib.pyplot as plt
 WARNA_ITER = "#2563eb"
 WARNA_REC = "#dc2626"
 
-
 def plot_running_time(hasil, judul, nama_file=None, skala_log=False):
     # hasil: list dictionary dari run_benchmark()
     # mengembalikan figure matplotlib (bisa ditempel ke GUI Tkinter)
