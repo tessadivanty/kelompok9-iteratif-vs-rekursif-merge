@@ -128,7 +128,7 @@ pada 4 skenario:
 | `a_lebih_awal` | Semua pasien A datang lebih awal dari B (kasus terbaik) |
 | `beda_panjang` | A panjang, B hanya 1 pasien yang datang paling awal (kasus terbaik) |
 
-Tunggu **beberapa menit** sampai selesai. Program menyimpan hasilnya di folder `results/`:
+Tunggu sekitar 10 detik (bisa lebih lama di komputer lain). Program menyimpan hasilnya di folder `results/`:
 
 - `results/benchmark.csv`: tabel waktu semua skenario
 - `results/grafik_<skenario>.png`: grafik iteratif vs rekursif untuk tiap skenario
@@ -144,13 +144,16 @@ rata-rata, ubah konstanta di bagian atas `benchmark.py`: `DAFTAR_UKURAN`, `DAFTA
 - **Tulis waktu dalam format `hh:mm` dengan angka 0 di depan** (contoh `08:05`, bukan `8:5`).
   Kode membandingkan waktu sebagai string, jadi kode akan menganggap `9:00` lebih besar dari `10:00`.
   `data_generate.py` sudah menghasilkan format yang benar.
-- **Batas rekursi:** merge rekursif memanggil dirinya sekali per node. Python membatasi kedalaman
-  rekursi sekitar 1000, jadi antrean besar bisa memicu `RecursionError`. `benchmark.py` menaikkan
-  batas ini sebelum menguji. Kalau rekursif tetap gagal, tabel menampilkan **"Rec. gagal"** atau `-`.
+- **Batas rekursi:** merge rekursif memanggil dirinya sekali per node, dan Python membatasi
+  kedalaman rekursi di 1000. Di GUI, kamu akan melihat **"Rec. gagal"** pada tab **Analisis Waktu**
+  kalau total pasien A + B mendekati 1000 (misalnya 500 + 500). Isi kolom `sampai` dengan 450 untuk
+  menghindarinya. `benchmark.py` menaikkan batas ini sebelum menguji.
 - **Merge mengubah antrean asli:** kedua fungsi merge menyambung ulang node yang sudah ada.
-  Karena itu `main.py` dan `gui.py` membuat salinan dengan `copy_queue` sebelum merge kedua.
+  Kalau kamu mau memakai antrean yang sama dua kali, salin dulu dengan `copy_queue`.
 
 ## Kompleksitas
+
+Pada kasus terburuk:
 
 | | Waktu | Memori tambahan |
 |---|---|---|
